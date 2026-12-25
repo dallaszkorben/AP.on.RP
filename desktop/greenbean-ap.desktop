@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=AP Controller
+Comment=Manage the WiFi Access Point
+Exec=env DISPLAY=:0 python3 /home/pi/ap_controller.py
+Icon=network-wireless
+Terminal=false
+Categories=Utility;Network;

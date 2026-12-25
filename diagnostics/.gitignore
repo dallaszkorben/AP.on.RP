@@ -1,0 +1,20 @@
+# Diagnostic test results - generated files
+*.log
+test_results_*.txt
+test_*.log
+diagnostics_*.log
+results_*.txt
+
+# Archive directory
+results_archive/
+*.tar.gz
+*.zip
+
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# System files
+.DS_Store
+Thumbs.db

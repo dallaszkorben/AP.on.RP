@@ -1,0 +1,14 @@
+[Unit]
+Description=Set wlan0 IP address for AP
+After=network-pre.target
+Before=hostapd.service
+Before=dnsmasq.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=/bin/sleep 5
+ExecStart=/sbin/ifconfig wlan0 192.168.4.1 netmask 255.255.255.0
+
+[Install]
+WantedBy=multi-user.target
