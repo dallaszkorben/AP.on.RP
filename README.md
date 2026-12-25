@@ -120,8 +120,9 @@ rp-status           # Show complete status
 
 ## Web Portal Features
 
-Access at http://192.168.4.1:5000 from any connected client:
+**NOT YET IMPLEMENTED** - The Flask web application at http://192.168.4.1:5000 is not currently available in this project.
 
+Planned features (for future implementation):
 - **AP Status**: See if GREEN-BEAN is running
 - **Change SSID/Password**: Update AP credentials
 - **Reset to Defaults**: Restore GREEN-BEAN / 12345678
@@ -143,12 +144,11 @@ Double-click **GREEN-BEAN-AP** on RP desktop:
 ### Managed Services
 ```bash
 # View status
-sudo systemctl status hostapd dnsmasq ap-manager
+sudo systemctl status hostapd dnsmasq
 
 # Enable/disable at boot
 sudo systemctl enable/disable hostapd
 sudo systemctl enable/disable dnsmasq
-sudo systemctl enable/disable ap-manager
 sudo systemctl enable/disable wpa_supplicant
 ```
 
@@ -156,7 +156,6 @@ sudo systemctl enable/disable wpa_supplicant
 - `hostapd`: Creates AP on wlan0
 - `dnsmasq`: DHCP server for AP clients
 - `wlan0-ip.service`: Auto-restores wlan0 IP after hostapd restart
-- `ap-manager.service`: Flask web portal
 - `wpa_supplicant`: Manages wlan1 client connection
 
 ## Troubleshooting
@@ -166,24 +165,17 @@ sudo systemctl enable/disable wpa_supplicant
 ap-restart
 ```
 
-### Can't access web portal
-```bash
-sudo systemctl restart ap-manager
-curl http://192.168.4.1:5000
-```
-
 ### wlan1 won't connect
 ```bash
 wifi-disconnect
 wifi-scan
-# Then use web portal or CLI to reconnect
+# Then use CLI to reconnect
 ```
 
 ### Check logs
 ```bash
 ap-logs                    # hostapd logs
 sudo journalctl -u dnsmasq -f   # DHCP logs
-sudo journalctl -u ap-manager -f # Web portal logs
 ```
 
 ## IP Addresses
@@ -200,7 +192,6 @@ sudo journalctl -u ap-manager -f # Web portal logs
 |------|-------|
 | SSID | GREEN-BEAN |
 | Password | 12345678 |
-| Web Portal | http://192.168.4.1:5000 |
 | RP SSH | ssh pi@192.168.0.212 |
 
 ## File Locations (on RP)
