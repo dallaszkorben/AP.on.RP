@@ -109,11 +109,6 @@ ap-status           # Show AP status
 ap-logs             # Watch AP logs
 ap-config           # Show current SSID/password
 
-# WiFi Client (wlan1)
-wifi-scan           # List networks
-wifi-status         # Connection status
-wifi-disconnect     # Disconnect from network
-
 # System Status
 rp-status           # Show complete status
 ```

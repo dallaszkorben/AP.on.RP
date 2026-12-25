@@ -11,11 +11,5 @@ alias ap-status='sudo systemctl is-active hostapd && echo "✓ AP Running" || ec
 alias ap-logs='sudo journalctl -u hostapd -f'
 alias ap-config='echo "SSID: $(grep ssid /etc/hostapd/hostapd.conf | cut -d= -f2)"; echo "Password: $(grep wpa_passphrase /etc/hostapd/hostapd.conf | cut -d= -f2)"'
 
-# WiFi Client (wlan1)
-alias wifi-scan='sudo iw dev wlan1 scan | grep SSID: | awk -F\'"\'\'"\' \'{print $2}\' | sort -u'
-alias wifi-status='sudo wpa_cli -i wlan1 status | grep -E "^ssid|^ip_address"'
-alias wifi-connect='sudo wpa_cli -i wlan1 reconfigure'
-alias wifi-disconnect='sudo wpa_cli -i wlan1 remove_network all && sudo wpa_cli -i wlan1 save_config'
-
 # System Status
-alias rp-status='echo "=== AP STATUS ===" && ap-status && echo "" && echo "=== INTERFACES ===" && ip addr show wlan0 | grep inet && ip addr show wlan1 | grep inet && echo "" && echo "=== SERVICES ===" && sudo systemctl status hostapd dnsmasq ap-manager | grep -E "Active|Running"'
+alias rp-status='echo "=== AP STATUS ===" && ap-status && echo "" && echo "=== INTERFACES ===" && ip addr show wlan0 | grep inet && echo "" && echo "=== SERVICES ===" && sudo systemctl status hostapd dnsmasq | grep -E "Active|Running"'

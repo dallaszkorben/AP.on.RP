@@ -163,14 +163,6 @@ ap-logs            # Watch AP logs in real-time
 ap-config          # Show current SSID/password
 ```
 
-### WiFi Client (wlan1)
-```bash
-wifi-scan          # List visible networks
-wifi-status        # Show connection status
-wifi-connect SSID PASSWORD   # Connect to network
-wifi-disconnect    # Disconnect from network
-```
-
 ### System Status
 ```bash
 rp-status          # Show complete system status
@@ -289,13 +281,6 @@ sudo systemctl status dnsmasq
 ```bash
 sudo systemctl restart ap-manager
 curl http://192.168.4.1:5000
-```
-
-### wlan1 won't connect to blabla24
-```bash
-wifi-disconnect
-wifi-connect "blabla24" "ElmebetegekAlmaiban"
-sudo wpa_cli -i wlan1 status
 ```
 
 ## How It Works
