@@ -24,6 +24,8 @@ AP.on.RP/
 ├── scripts/                        # Utility scripts
 │   ├── install.sh                # Installation script
 │   └── ap_commands.sh            # CLI commands
+├── diagnostics/                    # Diagnostics tools
+│   └── system-status.sh          # Health check script
 └── README.md                       # This file
 ```
 
@@ -111,6 +113,9 @@ ap-config           # Show current SSID/password
 
 # System Status
 rp-status           # Show complete status
+
+# Diagnostics
+bash ~/AP.on.RP/diagnostics/system-status.sh   # Full health check (8 sections)
 ```
 
 ## Web Portal Features
@@ -160,18 +165,30 @@ sudo systemctl enable/disable wpa_supplicant
 ap-restart
 ```
 
-### wlan1 won't connect
-```bash
-wifi-disconnect
-wifi-scan
-# Then use CLI to reconnect
-```
-
 ### Check logs
 ```bash
 ap-logs                    # hostapd logs
 sudo journalctl -u dnsmasq -f   # DHCP logs
 ```
+
+## Diagnostics
+
+Run the full health check:
+```bash
+bash ~/AP.on.RP/diagnostics/system-status.sh
+```
+
+This performs 8 health checks:
+1. **Service Status** - hostapd, dnsmasq, wpa_supplicant running
+2. **wlan0 Configuration** - IP, subnet mask, power saving
+3. **AP SSID/Password** - Current GREEN-BEAN settings
+4. **DHCP Server** - dnsmasq status and configuration
+5. **Connected Clients** - ESP32 and other devices (MAC, IP, hostname)
+6. **Systemd Ordering** - Service startup dependencies
+7. **Error Logs** - Recent errors from services
+8. **System Summary** - Overall AP health status
+
+Each check shows the actual command used and provides fix hints if issues are found.
 
 ## IP Addresses
 
